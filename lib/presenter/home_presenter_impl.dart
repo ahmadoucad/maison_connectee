@@ -42,4 +42,9 @@ class HomePresenterImpl extends HomePresenter {
     repository.update(id: id, outOfOrder: outOfOrder);
     notifyListeners();
   }
+
+  @override
+  String levelText(Device device) {
+    return '${device.level.round()}${device.type.levelUnit}';
+  }
 }
