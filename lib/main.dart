@@ -1,7 +1,17 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:get_it/get_it.dart';
+import 'package:provider/provider.dart';
+import 'package:maison_connectee/presenter/home_presenter.dart';
+import 'package:maison_connectee/presenter/home_presenter_impl.dart';
+import 'package:maison_connectee/repository/home_repository.dart';
+import 'package:maison_connectee/repository/home_repository_dummy_impl.dart';
 
 void main() {
-  runApp(const MyApp());
+  GetIt.instance.registerSingleton<HomeRepository>(HomeRepositoryDummyImpl());
+  runApp(ChangeNotifierProvider<HomePresenter>(
+      create: (context) => HomePresenterImpl(),
+      child: const MyApp())
+  );
 }
 
 class MyApp extends StatelessWidget {
