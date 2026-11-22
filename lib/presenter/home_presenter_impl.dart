@@ -10,6 +10,11 @@ class HomePresenterImpl extends HomePresenter {
   List<Device> get devices => repository.devices;
 
   @override
+  String deviceName(Device device) {
+    return device.number > 0 ? '${device.type.label} ${device.number}' : device.type.label;
+  }
+
+  @override
   Device getDevice(int id) {
     return devices.firstWhere((device) => device.id == id);
   }

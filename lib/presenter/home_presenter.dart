@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import '../data/device.dart';
 
 abstract class HomePresenter extends ChangeNotifier {
+  String deviceName(Device device);
   List<Device> get devices;
   Device getDevice(int id);
   void switchDevice(Device device, bool on);
