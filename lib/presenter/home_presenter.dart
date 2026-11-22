@@ -9,4 +9,5 @@ abstract class HomePresenter extends ChangeNotifier {
   void setLevel(int id, double level);
   void setPower(int id, int power);
   void setOutOfOrder(int id, bool outOfOrder);
+  String levelText(Device device);
 }

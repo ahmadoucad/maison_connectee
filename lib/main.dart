@@ -6,7 +6,7 @@ import 'package:maison_connectee/presenter/home_presenter_impl.dart';
 import 'package:maison_connectee/repository/home_repository.dart';
 import 'package:maison_connectee/repository/home_repository_dummy_impl.dart';
 import 'package:maison_connectee/views/home_widget.dart';
-
+import 'package:maison_connectee/views/device_details_widget.dart';
 void main() {
   GetIt.instance.registerSingleton<HomeRepository>(HomeRepositoryDummyImpl());
   runApp(ChangeNotifierProvider<HomePresenter>(
@@ -27,7 +27,11 @@ class MyApp extends StatelessWidget {
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const HomeWidget(),
+      initialRoute: '/home',
+      routes: {
+        '/home': (context) => const HomeWidget(),
+        '/details': (context) => const DeviceDetailsWidget(),
+      },
     );
   }
 }
