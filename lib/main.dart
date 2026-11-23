@@ -7,8 +7,11 @@ import 'package:maison_connectee/repository/home_repository.dart';
 import 'package:maison_connectee/repository/home_repository_dummy_impl.dart';
 import 'package:maison_connectee/views/home_widget.dart';
 import 'package:maison_connectee/views/device_details_widget.dart';
+import 'package:maison_connectee/native/web_search.dart';
+import 'package:maison_connectee/native/web_search_url_launcher_impl.dart';
 void main() {
   GetIt.instance.registerSingleton<HomeRepository>(HomeRepositoryDummyImpl());
+  GetIt.instance.registerSingleton<WebSearch>(WebSearchUrlLauncherImpl());
   runApp(ChangeNotifierProvider<HomePresenter>(
       create: (context) => HomePresenterImpl(),
       child: const MyApp())

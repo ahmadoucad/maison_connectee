@@ -10,4 +10,5 @@ abstract class HomePresenter extends ChangeNotifier {
   void setPower(int id, int power);
   void setOutOfOrder(int id, bool outOfOrder);
   String levelText(Device device);
+  Future<void> fixIt(Device device);
 }
