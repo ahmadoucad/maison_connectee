@@ -65,7 +65,11 @@ class const DeviceDetailsWidget({super.key}) extends StatelessWidget {
                   ),
                   const Expanded(child: Text('Out of order')),
                   FilledButton(
-                    onPressed: device.outOfOrder ? () {} : null,
+                    onPressed: device.outOfOrder
+                        ? () {
+                      homePresenter.fixIt(device);
+                    }
+                        : null,
                     child: const Text('Fix it'),
                   ),
                 ],
